@@ -1,0 +1,57 @@
+{
+  "name": "memodb.js",
+  "version": "0.1.0",
+  "description": "Long-term memory database for AI agents: episodic, semantic and procedural memories with hybrid recall, decay and consolidation. JavaScript/TypeScript port of MemoDB, file-compatible with the Python version.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sqlite": {
+      "types": "./dist/storage/sqlite.d.ts",
+      "import": "./dist/storage/sqlite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "memodb": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "prepare": "npm run build",
+    "prepack": "npm run clean && npm run build",
+    "example": "npm run build && node examples/gestione-memoria.js"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "memory",
+    "llm",
+    "vector-database",
+    "rag",
+    "sqlite"
+  ],
+  "author": "Blackstrat67Official",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blackstrat67Official/MemoDB.js.git"
+  },
+  "homepage": "https://github.com/Blackstrat67Official/MemoDB.js#readme",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.3"
+  }
+}
